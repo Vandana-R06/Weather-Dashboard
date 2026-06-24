@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favorites — Zephyr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⛅</span>
+      <span class="brand-name">Zephyr</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="favorites.html" class="nav-link active">Favorites</a>
+      <a href="history.html" class="nav-link">History</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+      </button>
+      <div class="user-menu hidden" id="userMenu">
+        <span class="user-greeting" id="userGreeting">Hi, User</span>
+        <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+      </div>
+      <div class="auth-buttons" id="authButtons">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content" style="padding-top: 6rem;">
+    <div class="favorites-page">
+      <div class="history-header">
+        <div>
+          <h1 class="page-title">⭐ Favorites</h1>
+          <p class="page-subtitle">Your saved cities — click to view weather</p>
+        </div>
+        <button class="btn btn-danger" id="clearFavsBtn">🗑️ Clear All</button>
+      </div>
+
+      <div class="empty-state hidden" id="favsEmpty">
+        <div class="empty-icon">⭐</div>
+        <h3>No favorites yet</h3>
+        <p>Search for a city and click "Add to Favorites" to save it here.</p>
+        <a href="index.html" class="btn btn-primary" style="margin-top: 1rem;">Search Cities</a>
+      </div>
+
+      <div class="favorites-grid" id="favoritesGrid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Built with ☕ and Vanilla JS · Powered by <a href="https://openweathermap.org" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/favorites.js"></script>
+</body>
+</html>

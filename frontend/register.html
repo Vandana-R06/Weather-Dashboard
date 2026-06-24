@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Zephyr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="auth-page">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:0.5rem;">
+        <span class="brand-icon">⛅</span>
+        <span class="brand-name">Zephyr</span>
+      </a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon">🌤️</div>
+        <h1 class="auth-title">Create account</h1>
+        <p class="auth-subtitle">Start tracking the world's weather</p>
+      </div>
+      <div class="alert hidden" id="authAlert" role="alert"></div>
+      <form class="auth-form" id="registerForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input type="text" class="form-input" id="username" name="username" placeholder="cooluser123" required minlength="3" maxlength="20" autocomplete="username" />
+          <span class="form-error" id="usernameError"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" class="form-input" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+          <span class="form-error" id="emailError"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" class="form-input" id="password" name="password" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">👁️</button>
+          </div>
+          <div class="password-strength">
+            <div class="strength-bar" id="strengthBar"></div>
+          </div>
+          <span class="form-error" id="passwordError"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <input type="password" class="form-input" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" required autocomplete="new-password" />
+          <span class="form-error" id="confirmError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+          <span id="registerBtnText">Create Account</span>
+          <span class="btn-spinner hidden" id="registerSpinner">⟳</span>
+        </button>
+      </form>
+      <div class="auth-footer">
+        <p>Already have an account? <a href="login.html" class="auth-link">Sign in</a></p>
+      </div>
+    </div>
+    <div class="auth-side">
+      <div class="auth-side-content">
+        <div class="weather-preview">
+          <div class="preview-icon">🌧️</div>
+          <div class="preview-temp">12°C</div>
+          <div class="preview-city">London, UK</div>
+        </div>
+        <div class="auth-side-text">
+          <h2>Your personal weather hub</h2>
+          <p>Register to save searches, view history, and access your dashboard from anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/register.js"></script>
+</body>
+<
